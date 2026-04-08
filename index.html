@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WhatNext Vision Motors — Shaping the Future of Mobility</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #050508;
+    --surface: #0c0c14;
+    --card: #111120;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-dim: #7a6030;
+    --white: #f0ede6;
+    --muted: #6e6a60;
+    --accent: #1a6fff;
+    --red: #d94040;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-dim);
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9997;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(5,5,8,0.95), transparent);
+    backdrop-filter: blur(0px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--gold);
+    padding: 10px 24px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    position: relative;
+    overflow: hidden;
+    padding: 0 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 85% 70%, rgba(26,111,255,0.05) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 80% at 10% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+  }
+
+  /* Animated grid lines */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Decorative diagonal lines */
+  .hero-lines {
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 0.15;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 60px,
+      rgba(201,168,76,0.3) 60px,
+      rgba(201,168,76,0.3) 61px
+    );
+    animation: lineSlide 20s linear infinite;
+  }
+  @keyframes lineSlide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(61px); }
+  }
+
+  .hero-content {
+    align-self: center;
+    padding-top: 120px;
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.5s;
+  }
+  .hero-title .gold { color: var(--gold); }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(240,237,230,0.3);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(240,237,230,0.55);
+    margin-top: 28px;
+    max-width: 520px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    margin-top: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 16px 36px;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--gold-light);
+    transition: left 0.3s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-primary:hover::before { left: 0; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    padding: 16px 36px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.3s, color 0.3s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline svg { transition: transform 0.3s; }
+  .btn-outline:hover svg { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    padding: 40px 0;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 1.1s;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* MARQUEE */
+  .marquee-strip {
+    background: var(--gold);
+    overflow: hidden;
+    padding: 14px 0;
+    position: relative;
+  }
+  .marquee-inner {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    color: var(--bg);
+    padding: 0 40px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .marquee-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--bg);
+    opacity: 0.4;
+  }
+
+  /* SECTIONS */
+  section { padding: 120px 60px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .about::before {
+    content: 'VISION';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16rem;
+    color: rgba(201,168,76,0.03);
+    letter-spacing: 0.05em;
+    pointer-events: none;
+  }
+  .about-text {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(240,237,230,0.65);
+    margin-top: 32px;
+  }
+  .about-text strong {
+    color: var(--white);
+    font-weight: 400;
+  }
+  .about-visual {
+    position: relative;
+    height: 500px;
+  }
+  .about-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 32px;
+  }
+  .about-card-main {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+    overflow: hidden;
+  }
+  .about-card-main::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -20%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgba(201,168,76,0.08) 60deg, transparent 120deg);
+    animation: rotateConic 12s linear infinite;
+  }
+  @keyframes rotateConic { to { transform: rotate(360deg); } }
+
+  /* SVG car illustration */
+  .car-svg-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    opacity: 0.85;
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-12px); }
+  }
+
+  .about-card-badge {
+    position: absolute;
+    right: -20px;
+    top: 40px;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 20px 28px;
+    z-index: 2;
+  }
+  .badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  .badge-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* MODELS */
+  .models { background: var(--bg); }
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .model-card {
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.04);
+    transition: transform 0.4s ease, border-color 0.4s;
+    cursor: none;
+  }
+  .model-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.3); }
+  .model-card:hover .model-overlay { opacity: 1; }
+  .model-card:hover .model-cta { opacity: 1; transform: translateY(0); }
+
+  .model-img {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .model-img-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .model-card:hover .model-img-bg { transform: scale(1.05); }
+
+  .model-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(201,168,76,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .model-body { padding: 32px; }
+  .model-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .model-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .model-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 10px;
+    font-style: italic;
+  }
+  .model-specs {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .spec { flex: 1; }
+  .spec-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .spec-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .model-cta {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s, transform 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* INNOVATION */
+  .innovation {
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+  }
+  .innovation::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(ellipse at 80% 50%, rgba(26,111,255,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .innovation-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 64px;
+  }
+  .pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pillar {
+    background: var(--card);
+    padding: 32px;
+    border-left: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar:hover { border-left-color: var(--gold); background: #141422; }
+  .pillar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: rgba(201,168,76,0.08);
+    position: absolute;
+    top: 12px; right: 20px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .pillar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .pillar-desc {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .innovation-visual {
+    position: relative;
+  }
+  .tech-display {
+    background: var(--card);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tech-display::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .tech-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 32px;
+  }
+  .tech-metric {
+    margin-bottom: 28px;
+  }
+  .tech-metric-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .tech-metric-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .tech-metric-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+  }
+  .tech-bar {
+    height: 2px;
+    background: rgba(201,168,76,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .tech-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold-dim), var(--gold));
+    animation: fillBar 2s ease forwards;
+    transform-origin: left;
+  }
+  @keyframes fillBar { from { width: 0; } }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--bg); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .testimonial-card {
+    background: var(--card);
+    padding: 48px;
+    border: 1px solid rgba(255,255,255,0.04);
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px; left: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    line-height: 1;
+    color: rgba(201,168,76,0.1);
+    font-weight: 300;
+  }
+  .testimonial-text {
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(240,237,230,0.75);
+    position: relative;
+    z-index: 1;
+  }
+  .testimonial-author {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--bg);
+  }
+  .author-info {}
+  .author-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .author-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .testimonial-rating {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .star { color: var(--gold); font-size: 0.7rem; }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--gold);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'DRIVE THE FUTURE';
+    position: absolute;
+    bottom: -30px; left: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem;
+    letter-spacing: 0.1em;
+    color: rgba(5,5,8,0.06);
+    white-space: nowrap;
+  }
+  .cta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(5,5,8,0.6);
+    margin-bottom: 16px;
+  }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.03em;
+    color: var(--bg);
+    line-height: 1;
+  }
+  .cta-sub {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(5,5,8,0.65);
+    margin-top: 16px;
+  }
+  .cta-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--bg);
+    color: var(--gold);
+    padding: 20px 44px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.3s, transform 0.2s;
+    position: relative;
+    z-index: 1;
+  }
+  .cta-btn:hover { background: #0f0f1e; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface);
+    padding: 80px 60px 40px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .footer-logo span { color: var(--white); }
+  .footer-tagline {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 12px; }
+  .footer-col ul a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-style: italic;
+    transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+  .footer-social {
+    display: flex;
+    gap: 20px;
+  }
+  .social-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .social-link:hover { color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 20px 30px; }
+    .nav-links { display: none; }
+    section, .hero { padding-left: 30px; padding-right: 30px; }
+    .about { grid-template-columns: 1fr; gap: 60px; }
+    .about-visual { height: 340px; }
+    .models-grid { grid-template-columns: 1fr; }
+    .innovation-layout { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .cta-section { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 30px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">WhatNext<span>Vision</span></a>
+  <ul class="nav-links">
+    <li><a href="#models">Models</a></li>
+    <li><a href="#innovation">Innovation</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Configure Yours</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 2024 · The Next Generation of Mobility</div>
+    <h1 class="hero-title">
+      SHAPING<br>
+      THE <span class="gold">FUTURE</span><br>
+      <span class="outline">OF MOTION</span>
+    </h1>
+    <p class="hero-sub">Where engineering meets artistry. Where vision becomes velocity. WhatNext Vision Motors redefines what it means to move.</p>
+    <div class="hero-actions">
+      <a href="#models" class="btn-primary"><span>Explore Models</span></a>
+      <a href="#about" class="btn-outline">
+        Our Vision
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">0→60</div>
+      <div class="stat-label">In 2.4 Seconds</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">640<span style="font-size:1.6rem">km</span></div>
+      <div class="stat-label">Range Per Charge</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Flagship Models</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Industry Awards</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <!-- Repeated for seamless loop -->
+    <div class="marquee-item">Innovation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Excellence <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Precision Engineering <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Electric Future <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Redefine Mobility <span class="marquee-dot"></span></div>
+    <div class="marquee-item">WhatNext Vision <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Innovation <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Excellence <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Precision Engineering <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Electric Future <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Redefine Mobility <span class="marquee-dot"></span></div>
+    <div class="marquee-item">WhatNext Vision <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">BUILT FOR<br>TOMORROW</h2>
+    <p class="about-text">
+      WhatNext Vision Motors was born from an obsession with <strong>what comes next</strong> — in performance, in sustainability, in the sheer joy of driving.<br><br>
+      We don't chase trends. We <strong>set them</strong>. Our vehicles are the product of relentless iteration, world-class engineering, and a design philosophy that refuses to compromise beauty for function — because we believe both can coexist, perfectly.
+    </p>
+  </div>
+  <div class="about-visual reveal reveal-delay-2">
+    <div class="about-card about-card-main">
+      <!-- Inline SVG electric car illustration -->
+      <div class="car-svg-wrapper">
+        <svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <!-- Car body -->
+          <path d="M80 130 Q80 100 120 90 L160 60 Q180 40 240 36 L320 34 Q380 34 410 50 L450 80 Q480 95 480 130 Z" fill="#1a1a2e" stroke="#c9a84c" stroke-width="1.5"/>
+          <!-- Roof detail -->
+          <path d="M160 60 Q200 36 280 34 L340 34 Q380 34 410 50 L420 70 Q380 55 310 52 L220 52 Q180 54 160 70 Z" fill="#0f0f20" stroke="#c9a84c" stroke-width="0.8" opacity="0.7"/>
+          <!-- Windshield -->
+          <path d="M165 68 L200 42 Q220 32 270 30 L320 30 L350 48 L360 72 Q310 60 240 58 L180 60 Z" fill="#0a1020" stroke="#c9a84c" stroke-width="0.8" opacity="0.6"/>
+          <!-- Side window -->
+          <path d="M230 62 L260 45 Q290 38 320 38 L350 50 L355 68 Q320 58 280 57 L245 58 Z" fill="#0d1525" stroke="#4a90d9" stroke-width="0.6" opacity="0.5"/>
+          <!-- Body lower -->
+          <rect x="75" y="128" width="410" height="20" rx="2" fill="#14142a" stroke="#c9a84c" stroke-width="0.8"/>
+          <!-- Wheels -->
+          <circle cx="155" cy="148" r="32" fill="#0c0c18" stroke="#c9a84c" stroke-width="2"/>
+          <circle cx="155" cy="148" r="22" fill="#141425" stroke="#c9a84c" stroke-width="1"/>
+          <circle cx="155" cy="148" r="10" fill="#c9a84c" opacity="0.8"/>
+          <!-- Wheel spokes -->
+          <line x1="155" y1="126" x2="155" y2="136" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="155" y1="160" x2="155" y2="170" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="133" y1="148" x2="143" y2="148" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="167" y1="148" x2="177" y2="148" stroke="#c9a84c" stroke-width="2"/>
+
+          <circle cx="405" cy="148" r="32" fill="#0c0c18" stroke="#c9a84c" stroke-width="2"/>
+          <circle cx="405" cy="148" r="22" fill="#141425" stroke="#c9a84c" stroke-width="1"/>
+          <circle cx="405" cy="148" r="10" fill="#c9a84c" opacity="0.8"/>
+          <line x1="405" y1="126" x2="405" y2="136" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="405" y1="160" x2="405" y2="170" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="383" y1="148" x2="393" y2="148" stroke="#c9a84c" stroke-width="2"/>
+          <line x1="417" y1="148" x2="427" y2="148" stroke="#c9a84c" stroke-width="2"/>
+
+          <!-- Headlight -->
+          <path d="M80 105 L100 95 L105 115 L80 120 Z" fill="#c9a84c" opacity="0.9"/>
+          <path d="M80 105 L100 95" stroke="#e8c96a" stroke-width="1.5" opacity="0.6"/>
+          <!-- Tail light -->
+          <path d="M478 100 L462 100 L460 125 L478 128 Z" fill="#d94040" opacity="0.85"/>
+          <!-- Door lines -->
+          <path d="M200 68 L198 128" stroke="#c9a84c" stroke-width="0.6" opacity="0.4"/>
+          <path d="M320 58 L322 128" stroke="#c9a84c" stroke-width="0.6" opacity="0.4"/>
+          <!-- Ground shadow -->
+          <ellipse cx="280" cy="185" rx="220" ry="10" fill="rgba(201,168,76,0.06)"/>
+          <!-- Lightning bolt emblem -->
+          <path d="M268 90 L260 108 L272 108 L264 126 L276 104 L264 104 Z" fill="#c9a84c" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <div style="position:relative;z-index:2;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px;">Flagship Model</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:0.05em;color:var(--white);">Vision Apex EV</div>
+      </div>
+    </div>
+    <div class="about-card-badge">
+      <div class="badge-num">12+</div>
+      <div class="badge-text">Awards<br>Won</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section class="models" id="models">
+  <div class="section-label reveal">Our Fleet</div>
+  <h2 class="section-title reveal">MODELS THAT<br>MOVE YOU</h2>
+
+  <div class="models-grid">
+    <!-- Model 1 -->
+    <div class="model-card reveal">
+      <div class="model-img">
+        <div class="model-img-bg" style="background:linear-gradient(135deg,#0a0a18 0%,#141430 100%);width:100%;"></div>
+        <div class="model-overlay"></div>
+        <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg" fill="none" style="width:82%;position:relative;z-index:1;">
+          <path d="M30 80 Q30 60 55 52 L80 32 Q95 18 135 16 L190 15 Q225 15 242 28 L268 50 Q285 60 285 80 Z" fill="#12122a" stroke="#c9a84c" stroke-width="1.2"/>
+          <path d="M80 32 L110 14 Q135 4 175 3 L210 3 L238 18 L245 36 Q215 26 175 25 L120 26 Z" fill="#090918"/>
+          <circle cx="75" cy="90" r="20" fill="#0c0c18" stroke="#c9a84c" stroke-width="1.5"/>
+          <circle cx="75" cy="90" r="10" fill="#c9a84c" opacity="0.8"/>
+          <circle cx="225" cy="90" r="20" fill="#0c0c18" stroke="#c9a84c" stroke-width="1.5"/>
+          <circle cx="225" cy="90" r="10" fill="#c9a84c" opacity="0.8"/>
+          <path d="M28 78 L287 78" stroke="#c9a84c" stroke-width="0.8" opacity="0.3"/>
+          <path d="M148 46 L142 58 L151 58 L145 70 L154 54 L145 54 Z" fill="#c9a84c" opacity="0.85"/>
+          <!-- Headlights -->
+          <path d="M30 62 L44 55 L46 70 L30 73 Z" fill="#c9a84c" opacity="0.8"/>
+          <path d="M283 60 L268 60 L267 73 L283 75 Z" fill="#d94040" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="model-body">
+        <div class="model-tag">Grand Tourer · All-Electric</div>
+        <div class="model-name">APEX GT</div>
+        <div class="model-desc">Born on the track, refined for the road. The Apex GT redefines what a grand tourer can be.</div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">2.4s</div><div class="spec-key">0–100 km/h</div></div>
+          <div class="spec"><div class="spec-val">640km</div><div class="spec-key">Range</div></div>
+          <div class="spec"><div class="spec-val">820hp</div><div class="spec-key">Power</div></div>
+        </div>
+        <a href="#" class="model-cta">Configure →</a>
+      </div>
+    </div>
+
+    <!-- Model 2 -->
+    <div class="model-card reveal reveal-delay-1">
+      <div class="model-img">
+        <div class="model-img-bg" style="background:linear-gradient(135deg,#0a1218 0%,#0f1e2a 100%);width:100%;"></div>
+        <div class="model-overlay"></div>
+        <svg viewBox="0 0 320 140" xmlns="http://www.w3.org/2000/svg" fill="none" style="width:85%;position:relative;z-index:1;">
+          <!-- SUV shape -->
+          <path d="M25 95 Q25 65 60 55 L90 25 Q108 8 160 6 L210 6 Q255 6 275 22 L300 55 Q315 68 315 95 Z" fill="#12142a" stroke="#1a6fff" stroke-width="1.2"/>
+          <path d="M90 25 L120 8 Q145 0 185 0 L218 0 L252 16 L260 36 Q225 22 185 21 L130 22 Z" fill="#080d18"/>
+          <!-- Roof rack detail -->
+          <line x1="130" y1="4" x2="240" y2="4" stroke="#1a6fff" stroke-width="0.8" opacity="0.6"/>
+          <line x1="140" y1="4" x2="140" y2="10" stroke="#1a6fff" stroke-width="0.8" opacity="0.4"/>
+          <line x1="180" y1="4" x2="180" y2="10" stroke="#1a6fff" stroke-width="0.8" opacity="0.4"/>
+          <line x1="220" y1="4" x2="220" y2="10" stroke="#1a6fff" stroke-width="0.8" opacity="0.4"/>
+          <!-- Wheels -->
+          <circle cx="80" cy="104" r="26" fill="#0c0c18" stroke="#1a6fff" stroke-width="1.5"/>
+          <circle cx="80" cy="104" r="14" fill="#10121f" stroke="#1a6fff" stroke-width="1"/>
+          <circle cx="80" cy="104" r="6" fill="#1a6fff" opacity="0.9"/>
+          <circle cx="258" cy="104" r="26" fill="#0c0c18" stroke="#1a6fff" stroke-width="1.5"/>
+          <circle cx="258" cy="104" r="14" fill="#10121f" stroke="#1a6fff" stroke-width="1"/>
+          <circle cx="258" cy="104" r="6" fill="#1a6fff" opacity="0.9"/>
+          <!-- Ground line -->
+          <path d="M23 93 L317 93" stroke="#1a6fff" stroke-width="0.6" opacity="0.2"/>
+          <!-- Lightning bolt -->
+          <path d="M168 52 L160 68 L172 68 L164 84 L176 64 L164 64 Z" fill="#1a6fff" opacity="0.85"/>
+          <!-- Lights -->
+          <path d="M25 72 L45 64 L47 82 L25 86 Z" fill="#c9a84c" opacity="0.7"/>
+          <path d="M315 72 L296 72 L294 86 L315 88 Z" fill="#d94040" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="model-body">
+        <div class="model-tag">Electric SUV · AWD</div>
+        <div class="model-name">HORIZON X</div>
+        <div class="model-desc">Command every terrain with 470km of range and an interior that redefines luxury for seven.</div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">3.8s</div><div class="spec-key">0–100 km/h</div></div>
+          <div class="spec"><div class="spec-val">470km</div><div class="spec-key">Range</div></div>
+          <div class="spec"><div class="spec-val">620hp</div><div class="spec-key">Power</div></div>
+        </div>
+        <a href="#" class="model-cta">Configure →</a>
+      </div>
+    </div>
+
+    <!-- Model 3 -->
+    <div class="model-card reveal reveal-delay-2">
+      <div class="model-img">
+        <div class="model-img-bg" style="background:linear-gradient(135deg,#180a08 0%,#2a1010 100%);width:100%;"></div>
+        <div class="model-overlay"></div>
+        <svg viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg" fill="none" style="width:82%;position:relative;z-index:1;">
+          <!-- Low sports car -->
+          <path d="M20 78 Q20 62 48 56 L72 38 Q88 24 130 22 L185 21 Q215 21 235 32 L262 52 Q278 62 278 78 Z" fill="#1a0808" stroke="#d94040" stroke-width="1.2"/>
+          <path d="M72 38 L100 22 Q122 12 158 11 L190 11 L218 22 L224 40 Q196 30 162 29 L112 30 Z" fill="#0d0505"/>
+          <!-- Ultra low profile wheels -->
+          <circle cx="68" cy="86" r="18" fill="#0c0808" stroke="#d94040" stroke-width="1.5"/>
+          <circle cx="68" cy="86" r="9" fill="#d94040" opacity="0.85"/>
+          <circle cx="232" cy="86" r="18" fill="#0c0808" stroke="#d94040" stroke-width="1.5"/>
+          <circle cx="232" cy="86" r="9" fill="#d94040" opacity="0.85"/>
+          <!-- Ground effect / diffuser -->
+          <path d="M20 76 L278 76" stroke="#d94040" stroke-width="0.7" opacity="0.25"/>
+          <path d="M180 76 L220 90 L240 86" stroke="#d94040" stroke-width="0.6" opacity="0.3"/>
+          <!-- Lightning bolt -->
+          <path d="M148 42 L141 56 L152 56 L145 70 L156 50 L145 50 Z" fill="#d94040" opacity="0.9"/>
+          <!-- Lights -->
+          <path d="M20 65 L38 58 L40 72 L20 75 Z" fill="#c9a84c" opacity="0.9"/>
+          <path d="M278 64 L260 64 L259 75 L278 77 Z" fill="#d94040" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="model-body">
+        <div class="model-tag">Hypercar · Track Edition</div>
+        <div class="model-name">NOVA R</div>
+        <div class="model-desc">Zero to sixty faster than a heartbeat. The Nova R is not a car — it is a statement of intent.</div>
+        <div class="model-specs">
+          <div class="spec"><div class="spec-val">1.9s</div><div class="spec-key">0–100 km/h</div></div>
+          <div class="spec"><div class="spec-val">380km</div><div class="spec-key">Range</div></div>
+          <div class="spec"><div class="spec-val">1200hp</div><div class="spec-key">Power</div></div>
+        </div>
+        <a href="#" class="model-cta">Configure →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INNOVATION -->
+<section class="innovation" id="innovation">
+  <div class="section-label reveal">Technology</div>
+  <h2 class="section-title reveal">ENGINEERING<br>THE EDGE</h2>
+
+  <div class="innovation-layout">
+    <div class="pillars reveal">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-title">Solid-State Battery Architecture</div>
+        <div class="pillar-desc">Our proprietary SSB cells deliver 40% greater energy density and charge to 80% in under 18 minutes — no compromise.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-title">Neural Drive Assist</div>
+        <div class="pillar-desc">Predictive AI that learns your driving style, anticipates road conditions, and delivers a safer, more intuitive experience mile after mile.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-title">Aerodynamic Adaptive Body</div>
+        <div class="pillar-desc">Liquid-metal active aero panels adjust 400 times per second, optimizing drag at high speed and downforce in corners.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-title">Regenerative Carbon Chassis</div>
+        <div class="pillar-desc">Ultra-light forged carbon monocoque with embedded recuperation mesh — energy harvesting on every curve and braking event.</div>
+      </div>
+    </div>
+
+    <div class="innovation-visual reveal reveal-delay-2">
+      <div class="tech-display">
+        <div class="tech-title">Performance Metrics</div>
+        <div class="tech-metric">
+          <div class="tech-metric-header">
+            <span class="tech-metric-name">Battery Efficiency</span>
+            <span class="tech-metric-val">98.4%</span>
+          </div>
+          <div class="tech-bar"><div class="tech-bar-fill" style="width:98.4%"></div></div>
+        </div>
+        <div class="tech-metric">
+          <div class="tech-metric-header">
+            <span class="tech-metric-name">Aerodynamic Coefficient (Cd)</span>
+            <span class="tech-metric-val">0.17</span>
+          </div>
+          <div class="tech-bar"><div class="tech-bar-fill" style="width:83%;animation-delay:0.2s"></div></div>
+        </div>
+        <div class="tech-metric">
+          <div class="tech-metric-header">
+            <span class="tech-metric-name">Structural Rigidity</span>
+            <span class="tech-metric-val">97.1%</span>
+          </div>
+          <div class="tech-bar"><div class="tech-bar-fill" style="width:97.1%;animation-delay:0.4s"></div></div>
+        </div>
+        <div class="tech-metric">
+          <div class="tech-metric-header">
+            <span class="tech-metric-name">Neural Drive Response</span>
+            <span class="tech-metric-val">99.2%</span>
+          </div>
+          <div class="tech-bar"><div class="tech-bar-fill" style="width:99.2%;animation-delay:0.6s"></div></div>
+        </div>
+        <div class="tech-metric">
+          <div class="tech-metric-header">
+            <span class="tech-metric-name">Thermal Management</span>
+            <span class="tech-metric-val">95.8%</span>
+          </div>
+          <div class="tech-bar"><div class="tech-bar-fill" style="width:95.8%;animation-delay:0.8s"></div></div>
+        </div>
+
+        <!-- Decorative elements -->
+        <div style="margin-top:40px;padding-top:32px;border-top:1px solid rgba(201,168,76,0.1);">
+          <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Platform Architecture</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.1);padding:16px;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.1em;color:var(--gold);">VNEX-7</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Drive Platform</div>
+            </div>
+            <div style="background:rgba(26,111,255,0.05);border:1px solid rgba(26,111,255,0.1);padding:16px;">
+              <div style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:0.1em;color:#1a6fff;">NEURAL OS</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:4px;">AI System</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-label reveal">Voices</div>
+  <h2 class="section-title reveal">THEY DROVE.<br>THEY BELIEVED.</h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">The Apex GT doesn't just take you from A to B. It makes you forget there ever was a destination. Every curve of that machine speaks of a team that refused to settle for less than extraordinary.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AR</div>
+        <div class="author-info">
+          <div class="author-name">Arjun Ravindran</div>
+          <div class="author-role">Automotive Journalist, The Drive Global</div>
+          <div class="testimonial-rating">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-1">
+      <p class="testimonial-text">I've driven Ferraris. I've driven Teslas. The Horizon X from WhatNext is the first vehicle that made me feel like the road was built just for me. The intelligence of the drive system is unlike anything I've experienced.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div class="author-info">
+          <div class="author-name">Sophia Kiran</div>
+          <div class="author-role">CEO, KiranTech Ventures</div>
+          <div class="testimonial-rating">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <p class="testimonial-text">As someone who tests performance vehicles for a living, I don't use the word 'revolutionary' lightly. The Nova R earns it. The 1.9-second sprint is absurd — but the way it handles on the limit is what truly separates it.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MV</div>
+        <div class="author-info">
+          <div class="author-name">Marco Valentini</div>
+          <div class="author-role">Chief Test Driver, AutoSport International</div>
+          <div class="testimonial-rating">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-3">
+      <p class="testimonial-text">What impresses me most is not the performance — it's the philosophy. WhatNext Vision Motors genuinely believes that sustainability and excellence are not trade-offs. Their cars prove it with every kilometer.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PN</div>
+        <div class="author-info">
+          <div class="author-name">Priya Nair</div>
+          <div class="author-role">EV Analyst, FutureMobility Report</div>
+          <div class="testimonial-rating">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="cta">
+  <div>
+    <div class="cta-label">Your Journey Begins Here</div>
+    <h2 class="cta-title">READY TO<br>DRIVE TOMORROW?</h2>
+    <p class="cta-sub">Configure your Vision Motors vehicle and experience the future — today.</p>
+  </div>
+  <a href="#models" class="cta-btn">Start Configuring</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">WhatNext<span>Vision</span></div>
+      <p class="footer-tagline">Shaping the future of mobility through innovation, precision, and an unwavering commitment to excellence.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Models</h4>
+      <ul>
+        <li><a href="#">Apex GT</a></li>
+        <li><a href="#">Horizon X</a></li>
+        <li><a href="#">Nova R</a></li>
+        <li><a href="#">Upcoming</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Innovation Lab</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Configure</a></li>
+        <li><a href="#">Dealers</a></li>
+        <li><a href="#">Ownership</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 WhatNext Vision Motors. All rights reserved.</div>
+    <div class="footer-social">
+      <a href="#" class="social-link">Instagram</a>
+      <a href="#" class="social-link">LinkedIn</a>
+      <a href="#" class="social-link">YouTube</a>
+      <a href="#" class="social-link">X</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animatRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animatRing);
+  })();
+
+  document.querySelectorAll('a, button, .model-card, .pillar').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      cursorRing.style.width = '54px';
+      cursorRing.style.height = '54px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      cursorRing.style.width = '36px';
+      cursorRing.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav hide on scroll
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const nav = document.querySelector('nav');
+    if (y > lastY && y > 100) {
+      nav.style.transform = 'translateY(-100%)';
+      nav.style.transition = 'transform 0.4s ease';
+    } else {
+      nav.style.transform = 'translateY(0)';
+    }
+    lastY = y;
+  });
+</script>
+</body>
+</html>
